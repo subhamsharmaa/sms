@@ -19,6 +19,10 @@ class AcademicSessionResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.academic_session');
+    }
     public static function form(Form $form): Form
     {
         return $form
@@ -26,6 +30,8 @@ class AcademicSessionResource extends Resource
                 Forms\Components\Section::make()
                     ->schema([
                         Forms\Components\TextInput::make('name')
+                            ->translateLabel() // option 1
+                            ->label(__('resource.academic_session.name'))
                             ->required()
                             ->maxLength(255),
 
