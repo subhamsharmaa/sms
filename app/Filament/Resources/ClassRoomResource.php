@@ -2,12 +2,22 @@
 
 namespace App\Filament\Resources;
 
+use Filament\Schemas\Schema;
+use Filament\Schemas\Components\Section;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\KeyValue;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Actions\EditAction;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use App\Filament\Resources\ClassRoomResource\Pages\ListClassRooms;
+use App\Filament\Resources\ClassRoomResource\Pages\CreateClassRoom;
+use App\Filament\Resources\ClassRoomResource\Pages\EditClassRoom;
 use App\Filament\Resources\ClassRoomResource\Pages;
 use App\Filament\Resources\ClassRoomResource\RelationManagers;
 use App\Filament\Resources\ClassRoomResource\RelationManagers\SectionsRelationManager;
 use App\Models\ClassRoom;
 use Filament\Forms;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -18,20 +28,20 @@ class ClassRoomResource extends Resource
 {
     protected static ?string $model = ClassRoom::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
 
-              Forms\Components\Section::make()
+              Section::make()
                 ->schema([
-                    Forms\Components\TextInput::make('name')
+                    TextInput::make('name')
                     ->required()
                     ->maxLength(255),
 
-                Forms\Components\KeyValue::make('data'),
+                KeyValue::make('data'),
                 ])
             ]);
     }
@@ -43,16 +53,16 @@ class ClassRoomResource extends Resource
             ->reorderable('sort')
             ->columns([
 
-                Tables\Columns\TextColumn::make('name')
+                TextColumn::make('name')
                     ->searchable(),
 
-                Tables\Columns\TextColumn::make('sections.name')
+                TextColumn::make('sections.name')
                     ->badge(),
-                Tables\Columns\TextColumn::make('created_at')
+                TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
+                TextColumn::make('updated_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -60,12 +70,12 @@ class ClassRoomResource extends Resource
             ->filters([
                 //
             ])
-            ->actions([
-                Tables\Actions\EditAction::make(),
+            ->recordActions([
+                EditAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
                 ]),
             ]);
     }
@@ -80,9 +90,9 @@ class ClassRoomResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListClassRooms::route('/'),
-            'create' => Pages\CreateClassRoom::route('/create'),
-            'edit' => Pages\EditClassRoom::route('/{record}/edit'),
+            'index' => ListClassRooms::route('/'),
+            'create' => CreateClassRoom::route('/create'),
+            'edit' => EditClassRoom::route('/{record}/edit'),
         ];
     }
 }

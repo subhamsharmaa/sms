@@ -2,11 +2,22 @@
 
 namespace App\Filament\Resources;
 
+use Filament\Schemas\Schema;
+use Filament\Schemas\Components\Section;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\KeyValue;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Actions\EditAction;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use App\Filament\Resources\AcademicSessionResource\Pages\ListAcademicSessions;
+use App\Filament\Resources\AcademicSessionResource\Pages\CreateAcademicSession;
+use App\Filament\Resources\AcademicSessionResource\Pages\EditAcademicSession;
 use App\Filament\Resources\AcademicSessionResource\Pages;
 use App\Filament\Resources\AcademicSessionResource\RelationManagers;
 use App\Models\AcademicSession;
 use Filament\Forms;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -17,23 +28,23 @@ class AcademicSessionResource extends Resource
 {
     protected static ?string $model = AcademicSession::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
-                Forms\Components\Section::make()
+        return $schema
+            ->components([
+                Section::make()
                     ->schema([
-                        Forms\Components\TextInput::make('name')
+                        TextInput::make('name')
                             ->required()
                             ->maxLength(255),
 
-                        Forms\Components\DatePicker::make('start_date'),
+                        DatePicker::make('start_date'),
 
-                        Forms\Components\DatePicker::make('end_date'),
+                        DatePicker::make('end_date'),
 
-                        Forms\Components\KeyValue::make('data'),
+                        KeyValue::make('data'),
 
                     ])
             ]);
@@ -44,24 +55,24 @@ class AcademicSessionResource extends Resource
         return $table
             ->columns([
 
-                Tables\Columns\TextColumn::make('name')
+                TextColumn::make('name')
                     ->searchable()
                     ->sortable(),
 
-                Tables\Columns\TextColumn::make('start_date')
+                TextColumn::make('start_date')
                     ->date()
                     ->sortable(),
                     
-                Tables\Columns\TextColumn::make('end_date')
+                TextColumn::make('end_date')
                     ->date()
                     ->sortable(),
                     
-                Tables\Columns\TextColumn::make('created_at')
+                TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
 
-                Tables\Columns\TextColumn::make('updated_at')
+                TextColumn::make('updated_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -69,12 +80,12 @@ class AcademicSessionResource extends Resource
             ->filters([
                 //
             ])
-            ->actions([
-                Tables\Actions\EditAction::make(),
+            ->recordActions([
+                EditAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
                 ]),
             ]);
     }
@@ -89,9 +100,9 @@ class AcademicSessionResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListAcademicSessions::route('/'),
-            'create' => Pages\CreateAcademicSession::route('/create'),
-            'edit' => Pages\EditAcademicSession::route('/{record}/edit'),
+            'index' => ListAcademicSessions::route('/'),
+            'create' => CreateAcademicSession::route('/create'),
+            'edit' => EditAcademicSession::route('/{record}/edit'),
         ];
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\SectionResource\Pages;
 
+use Filament\Actions\CreateAction;
 use App\Filament\Resources\SectionResource;
 use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
@@ -13,7 +14,7 @@ class ListSections extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            Actions\CreateAction::make(),
+            CreateAction::make(),
         ];
     }
 }
